@@ -604,7 +604,7 @@
 
   /* ---------- Contrat signé en PDF ---------- */
   const nettoyer = (t) => String(t || '').normalize('NFC')
-    .replace(/[^ -~ -ÿ‘’“”–—…]/g, '?').slice(0, 90);
+    .replace(/[^\u0020-\u007E\u00A0-\u00FF\u2018\u2019\u201C\u201D\u2013\u2014\u2026]/g, '?').slice(0, 90);
 
   async function genererContratPDF(mineur){
     const { PDFDocument, StandardFonts, rgb } = PDFLib;
@@ -680,8 +680,15 @@
   /* ---------- Envoi ---------- */
   function afficherErreur(msg){ erreur.textContent = msg; erreur.classList.add('visible'); }
 
+  // Détail de l'erreur EmailJS (affiché avec ?debug=1 et dans la console)
+  let detailErreurMail = '';
+
   async function envoyerConfirmation(){
-    if (!EMAILJS.publicKey || !EMAILJS.serviceId || !EMAILJS.templateId) return false;
+    detailErreurMail = '';
+    if (!EMAILJS.publicKey || !EMAILJS.serviceId || !EMAILJS.templateId){
+      detailErreurMail = 'identifiants EmailJS vides';
+      return false;
+    }
     try{
       const rep = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
         method:'POST',
@@ -696,8 +703,16 @@
           }
         })
       });
+      if (!rep.ok){
+        detailErreurMail = 'EmailJS a répondu ' + rep.status + ' : ' + (await rep.text());
+        console.error(detailErreurMail);
+      }
       return rep.ok;
-    } catch(e){ return false; }
+    } catch(e){
+      detailErreurMail = 'Appel bloqué : ' + e.message;
+      console.error(detailErreurMail);
+      return false;
+    }
   }
 
   form.addEventListener('submit', async (e) => {
@@ -734,6 +749,12 @@
       // La candidature est enregistrée : on tente l'e-mail de confirmation (sans bloquer)
       const [mailEnvoye] = await Promise.all([envoyerConfirmation(), envoyerContratPDF(mineur)]);
       $('#succes-mail').style.display = mailEnvoye ? 'block' : 'none';
+      // Mode test : ouvrez le site avec ?debug=1 pour voir pourquoi le mail n'est pas parti
+      if (!mailEnvoye && location.search.includes('debug=1')){
+        $('#succes-mail').textContent = 'TEST – mail de confirmation non envoyé. ' + detailErreurMail;
+        $('#succes-mail').style.display = 'block';
+        $('#succes-mail').style.color = '#ff6b6b';
+      }
 
       form.style.display = 'none';
       $('#succes').classList.add('visible');
