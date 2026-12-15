@@ -405,7 +405,7 @@
       <h2>✍️ Contrat à signer</h2>
       <p>Voici le contrat pour le recrutement acteur. Merci de le lire attentivement en entier, puis de le signer directement ici, sans impression.</p>
 
-      <a class="lien-pdf" href="Contrat-acteur.pdf" target="_blank" rel="noopener">📄 Lire le contrat (PDF)</a>
+      <a class="lien-pdf" href="contrat-acteur.pdf" target="_blank" rel="noopener">📄 Lire le contrat (PDF)</a>
 
       <h3 class="sous-titre">Le bénévole – acteur</h3>
       <p class="recap">
@@ -470,6 +470,7 @@
 
 <footer>© Cirque Abandonné – Maison d'Horreur Halloween</footer>
 
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <script>
   /* ============================================================
      RÉGLAGES
@@ -484,6 +485,10 @@
     serviceId:  "service_bpc32ac",   // EmailJS > Email Services > Service ID
     templateId: "template_1be1eb2"    // EmailJS > Email Templates > Template ID
   };
+
+  // Réception du contrat signé en PDF dans votre boîte mail (Google Apps Script).
+  // Collez ici l'adresse « /exec » du script. Vide = désactivé. Voir LISEZ-MOI.md.
+  const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxJJxJF2qYsfJW6sCw4S-aENuqKsnt_A_rSO3CRYltWmoCkMJ7sLZr7yKQjBylQg6Pw/exec";
   /* ============================================================ */
 
   const $ = (s) => document.querySelector(s);
@@ -597,6 +602,81 @@
     });
   });
 
+  /* ---------- Contrat signé en PDF ---------- */
+  const nettoyer = (t) => String(t || '').normalize('NFC')
+    .replace(/[^ -~ -ÿ‘’“”–—…]/g, '?').slice(0, 90);
+
+  async function genererContratPDF(mineur){
+    const { PDFDocument, StandardFonts, rgb } = PDFLib;
+    let pdf;
+    try{
+      const rep = await fetch('contrat-acteur.pdf', {cache:'no-store'});
+      if (!rep.ok) throw new Error('contrat introuvable');
+      pdf = await PDFDocument.load(await rep.arrayBuffer(), {ignoreEncryption:true});
+    } catch(e){ pdf = await PDFDocument.create(); }   // sans le contrat : on envoie au moins la page de signatures
+
+    const police = await pdf.embedFont(StandardFonts.Helvetica);
+    const gras = await pdf.embedFont(StandardFonts.HelveticaBold);
+    const page = pdf.addPage([595, 842]);
+    const noir = rgb(0,0,0), gris = rgb(.35,.35,.35);
+    let y = 790;
+
+    const ligne = (txt, o = {}) => {
+      page.drawText(nettoyer(txt), {x:o.x || 50, y, size:o.size || 11, font:o.gras ? gras : police, color:o.couleur || noir});
+      y -= (o.pas || 18);
+    };
+    const signature = async (dataUrl) => {
+      const img = await pdf.embedPng(dataUrl);
+      const w = 220, h = w * img.height / img.width;
+      page.drawText('Signature :', {x:50, y, size:11, font:police, color:noir});
+      y -= 8;
+      page.drawRectangle({x:50, y:y-h, width:w, height:h, borderColor:rgb(.6,.6,.6), borderWidth:.5});
+      page.drawImage(img, {x:50, y:y-h, width:w, height:h});
+      y -= h + 26;
+    };
+
+    const horodatage = new Date().toLocaleString('fr-FR', {timeZone:'Europe/Paris'});
+
+    ligne('SIGNATURES ÉLECTRONIQUES', {size:20, gras:true, pas:26});
+    ligne('Document complété et signé en ligne le ' + horodatage + '.', {size:10, couleur:gris, pas:30});
+
+    ligne('LE BÉNÉVOLE – ACTEUR', {size:13, gras:true, pas:24});
+    ligne('Nom et prénom : ' + $('#nom_prenom').value);
+    ligne('Date : ' + dateDuJour);
+    ligne("Mention : « Lu et approuvé, je m'engage à respecter la présente convention. »", {pas:22});
+    await signature(padBenevole.image());
+
+    if (mineur){
+      ligne('REPRÉSENTANT LÉGAL (bénévole mineur)', {size:13, gras:true, pas:24});
+      ligne('Nom et prénom : ' + $('#parent_nom').value);
+      ligne('Lien avec le bénévole : ' + $('#parent_lien').value);
+      ligne('Date : ' + dateDuJour);
+      ligne("Mention : « J'ai pris connaissance de la présente convention et des conditions de", {pas:15});
+      ligne('participation de mon enfant. »', {x:50, pas:22});
+      await signature(padParent.image());
+    }
+    return pdf.saveAsBase64();
+  }
+
+  async function envoyerContratPDF(mineur){
+    if (!APPS_SCRIPT_URL) return false;
+    try{
+      const pdfBase64 = await genererContratPDF(mineur);
+      const rep = await fetch(APPS_SCRIPT_URL, {
+        method:'POST',
+        body: JSON.stringify({
+          pdfBase64,
+          nomPrenom: $('#nom_prenom').value,
+          email: $('#email').value,
+          telephone: $('#telephone').value,
+          age: document.querySelector('input[name=age]:checked').value
+        })
+      });
+      const rep_json = await rep.json();
+      return rep_json.ok === true;
+    } catch(e){ return false; }
+  }
+
   /* ---------- Envoi ---------- */
   function afficherErreur(msg){ erreur.textContent = msg; erreur.classList.add('visible'); }
 
@@ -652,7 +732,7 @@
       if (!rep.ok) throw new Error('HTTP ' + rep.status);
 
       // La candidature est enregistrée : on tente l'e-mail de confirmation (sans bloquer)
-      const mailEnvoye = await envoyerConfirmation();
+      const [mailEnvoye] = await Promise.all([envoyerConfirmation(), envoyerContratPDF(mineur)]);
       $('#succes-mail').style.display = mailEnvoye ? 'block' : 'none';
 
       form.style.display = 'none';
