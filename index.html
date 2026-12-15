@@ -6,7 +6,7 @@
 <title>Recrutement Acteurs – Maison d'Horreur Halloween | Cirque Abandonné</title>
 <meta name="description" content="Rejoins l'équipe de la Maison d'Horreur Halloween du Cirque Abandonné en tant qu'acteur ou actrice bénévole.">
 <meta name="robots" content="noindex">
-<link rel="icon" href="assets/logo.png">
+<link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -200,8 +200,13 @@
     padding:.5rem 1.2rem;text-decoration:none;transition:all .4s;
   }
   .lien-pdf:hover{background:var(--primary);color:var(--primary-foreground)}
+  .sous-titre{font-size:1.4rem;color:var(--accent-foreground);margin:1.6rem 0 .6rem}
+  .sous-titre small{font-family:var(--font-body);font-size:.9rem;color:var(--muted-foreground);letter-spacing:0}
+  .recap{padding:.6rem .9rem;background:var(--muted);border-left:3px solid var(--primary);border-radius:0 5px 5px 0}
+  #bloc-contrat-parent{display:none}
+  #bloc-contrat-parent.visible{display:block}
   .signature-zone{margin-top:1.4rem}
-  #signature{
+  canvas.signature{
     display:block;width:100%;height:170px;border-radius:5px;
     border:1px solid red;background:#f1ebdd;touch-action:none;cursor:crosshair;
   }
@@ -255,7 +260,7 @@
   <div class="blood-drip"></div><div class="blood-drip"></div><div class="blood-drip"></div>
   <div class="nav-container">
     <a class="nav-brand" href="https://cirqueabandonne.github.io/cirque-abandonne/">
-      <img src="assets/logo.png" alt="Logo du Cirque Abandonné">
+      <img src="logo.png" alt="Logo du Cirque Abandonné">
       <span class="nav-logo">Cirque Abandonné</span>
     </a>
     <a class="nav-back" href="https://cirqueabandonne.github.io/cirque-abandonne/">← Retour au site</a>
@@ -263,10 +268,10 @@
 </nav>
 
 <header class="hero">
-  <img class="bg" src="assets/hero-circus.jpg" alt="">
+  <img class="bg" src="hero-circus.jpg" alt="">
   <div class="hero-overlay"></div>
   <div class="hero-content">
-    <img class="hero-logo" src="assets/logo.png" alt="">
+    <img class="hero-logo" src="logo.png" alt="">
     <h1>Recrutement Acteurs</h1>
     <p>Maison d'Horreur Halloween<br>« Rejoins la troupe... si tu l'oses. »</p>
   </div>
@@ -279,7 +284,7 @@
     <h2>🎃 Rejoins la maison d'horreur</h2>
     <p>Tu veux faire peur et vivre une expérience unique pour Halloween ? Rejoins l'équipe de notre Maison d'Horreur en tant qu'acteur ou actrice bénévole !</p>
     <ul class="infos">
-      <li>📅 <strong>31 octobre 2027</strong></li>
+      <li>📅 <strong>samedi 30 octobre 2027</strong></li>
       <li>👥 <strong>20 participants</strong> recherchés</li>
       <li>🧑‍🎤 <strong>Rôle :</strong> incarner un clown effrayant, interagir avec le public</li>
       <li>👕 <strong>Tenue :</strong> full noir obligatoire (haut + bas). Costume de clown autorisé si tu en as.</li>
@@ -398,28 +403,52 @@
     <!-- Contrat -->
     <section class="carte">
       <h2>✍️ Contrat à signer</h2>
-      <p>Voici le contrat pour le recrutement acteur. Merci de le lire attentivement puis de le signer directement ici, sans impression.</p>
+      <p>Voici le contrat pour le recrutement acteur. Merci de le lire attentivement en entier, puis de le signer directement ici, sans impression.</p>
 
-      <a class="lien-pdf" href="contrat-acteur.pdf" target="_blank" rel="noopener">📄 Ouvrir le contrat (PDF)</a>
+      <a class="lien-pdf" href="Contrat-acteur.pdf" target="_blank" rel="noopener">📄 Lire le contrat (PDF)</a>
 
-      <!-- TEXTE DU CONTRAT : à remplacer par le texte exact du PDF -->
-      <div class="contrat-texte" tabindex="0" aria-label="Texte du contrat">
-        <p>[À REMPLACER PAR LE TEXTE DU CONTRAT]</p>
-      </div>
-
+      <h3 class="sous-titre">Le bénévole – acteur</h3>
+      <p class="recap">
+        <strong>Nom et prénom :</strong> <span id="recap-nom">…</span><br>
+        <strong>Date :</strong> <span class="recap-date"></span>
+      </p>
       <label class="case" style="margin-top:0">
         <input type="checkbox" name="contrat_lu_approuve" value="oui" required>
-        <span>J'ai lu le contrat et je l'approuve. <span class="req">*</span></span>
+        <span>« Lu et approuvé, je m'engage à respecter la présente convention. » <span class="req">*</span></span>
       </label>
 
       <div class="signature-zone">
-        <label class="titre" style="margin-top:0">Signe ici avec ton doigt ou ta souris <span class="req">*</span></label>
-        <canvas id="signature" aria-label="Zone de signature"></canvas>
+        <label class="titre" style="margin-top:0">Signature <span class="req">*</span> <small>(avec ton doigt ou ta souris)</small></label>
+        <canvas id="signature" class="signature" aria-label="Zone de signature du bénévole"></canvas>
         <div class="sig-actions">
-          <span>Signature de la personne candidate</span>
-          <button type="button" class="btn-petit" id="effacer">Effacer</button>
+          <span>Signature du bénévole</span>
+          <button type="button" class="btn-petit" data-effacer="signature">Effacer</button>
         </div>
         <div class="field-error" id="sigError">Merci de signer dans le cadre.</div>
+      </div>
+
+      <!-- Représentant légal : mineurs uniquement -->
+      <div id="bloc-contrat-parent">
+        <h3 class="sous-titre">Représentant légal <small>(obligatoire pour les bénévoles mineurs)</small></h3>
+        <p class="recap">
+          <strong>Nom et prénom :</strong> <span id="recap-parent">…</span><br>
+          <strong>Date :</strong> <span class="recap-date"></span>
+        </p>
+        <label class="titre" for="parent_lien" style="margin-top:0">Lien avec le bénévole <span class="req">*</span></label>
+        <input type="text" id="parent_lien" name="parent_lien" placeholder="Père, mère, tuteur…" autocomplete="off" disabled>
+        <label class="case">
+          <input type="checkbox" name="contrat_parent_approuve" value="oui" disabled>
+          <span>« J'ai pris connaissance de la présente convention et des conditions de participation de mon enfant. » <span class="req">*</span></span>
+        </label>
+        <div class="signature-zone">
+          <label class="titre" style="margin-top:0">Signature du représentant légal <span class="req">*</span></label>
+          <canvas id="signature-parent" class="signature" aria-label="Zone de signature du représentant légal"></canvas>
+          <div class="sig-actions">
+            <span>Signature du représentant légal</span>
+            <button type="button" class="btn-petit" data-effacer="signature-parent">Effacer</button>
+          </div>
+          <div class="field-error" id="sigParentError">Merci de signer dans le cadre.</div>
+        </div>
       </div>
     </section>
 
@@ -434,6 +463,7 @@
   <section class="carte succes" id="succes" role="status" tabindex="-1">
     <h2>🩸 Candidature envoyée…</h2>
     <p>Merci ! Si tu es sélectionné·e, nous te contacterons individuellement par mail.</p>
+    <p id="succes-mail" style="display:none">📩 Un e-mail de confirmation vient de t'être envoyé. Pense à vérifier tes spams.</p>
     <p>À très vite sous le chapiteau… 🎪</p>
   </section>
 </main>
@@ -442,11 +472,18 @@
 
 <script>
   /* ============================================================
-     RÉGLAGE : adresse Formspree de CE formulaire
-     (créez un nouveau formulaire Formspree dédié au recrutement,
-     voir LISEZ-MOI.md)
+     RÉGLAGES
      ============================================================ */
-  const FORMSPREE_URL = "https://formspree.io/f/VOTRE_ID";
+  // Adresse Formspree de ce formulaire (reçoit les candidatures)
+  const FORMSPREE_URL = "https://formspree.io/f/mjyrravr";
+
+  // E-mail de confirmation envoyé au candidat (service EmailJS).
+  // Laissez les 3 valeurs vides pour désactiver. Voir LISEZ-MOI.md.
+  const EMAILJS = {
+    publicKey:  "",   // EmailJS > Account > Public Key
+    serviceId:  "",   // EmailJS > Email Services > Service ID
+    templateId: ""    // EmailJS > Email Templates > Template ID
+  };
   /* ============================================================ */
 
   const $ = (s) => document.querySelector(s);
@@ -480,72 +517,108 @@
     });
   });
 
-  /* ---------- Mineur : afficher l'autorisation parentale ---------- */
+  /* ---------- Récap du contrat (nom, date) ---------- */
+  const dateDuJour = new Date().toLocaleDateString('fr-FR', {timeZone:'Europe/Paris'});
+  document.querySelectorAll('.recap-date').forEach(el => el.textContent = dateDuJour);
+  $('#nom_prenom').addEventListener('input', e => { $('#recap-nom').textContent = e.target.value || '…'; });
+  $('#parent_nom').addEventListener('input', e => { $('#recap-parent').textContent = e.target.value || '…'; });
+
+  /* ---------- Zones de signature ---------- */
+  function creerPad(canvas, errEl){
+    const ctx = canvas.getContext('2d');
+    let signe = false, dessine = false, largeurInit = 0;
+
+    function init(){
+      const r = canvas.getBoundingClientRect();
+      if (r.width === 0) return;                 // zone masquée
+      const ratio = window.devicePixelRatio || 1;
+      canvas.width = r.width * ratio;
+      canvas.height = r.height * ratio;
+      largeurInit = r.width;
+      ctx.setTransform(ratio,0,0,ratio,0,0);
+      ctx.fillStyle = '#f1ebdd';
+      ctx.fillRect(0,0,r.width,r.height);
+      ctx.lineWidth = 2.6; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.strokeStyle = '#111';
+      signe = false;
+    }
+    const pos = e => { const r = canvas.getBoundingClientRect(); return {x:e.clientX-r.left, y:e.clientY-r.top}; };
+
+    canvas.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      canvas.setPointerCapture(e.pointerId);
+      dessine = true;
+      const p = pos(e);
+      ctx.beginPath(); ctx.moveTo(p.x, p.y);
+      ctx.lineTo(p.x + .1, p.y + .1); ctx.stroke();   // un simple point compte
+      signe = true;
+      errEl.style.display = 'none';
+    });
+    canvas.addEventListener('pointermove', e => {
+      if (!dessine) return;
+      const p = pos(e);
+      ctx.lineTo(p.x, p.y); ctx.stroke();
+    });
+    ['pointerup','pointercancel'].forEach(ev => canvas.addEventListener(ev, () => { dessine = false; }));
+    window.addEventListener('resize', () => {
+      if (!signe && canvas.getBoundingClientRect().width !== largeurInit) init();
+    });
+    init();
+
+    return {
+      init,
+      estSigne: () => signe,
+      image: () => {                              // version réduite : envoi léger
+        const out = document.createElement('canvas');
+        out.width = 500; out.height = Math.round(500 * canvas.height / canvas.width);
+        out.getContext('2d').drawImage(canvas, 0, 0, out.width, out.height);
+        return out.toDataURL('image/png');
+      }
+    };
+  }
+  const padBenevole = creerPad($('#signature'), $('#sigError'));
+  const padParent   = creerPad($('#signature-parent'), $('#sigParentError'));
+  const pads = {'signature': padBenevole, 'signature-parent': padParent};
+  document.querySelectorAll('[data-effacer]').forEach(b => {
+    b.addEventListener('click', () => pads[b.dataset.effacer].init());
+  });
+
+  /* ---------- Mineur : autorisation parentale + signature du représentant ---------- */
   document.querySelectorAll('input[name=age]').forEach(r => {
     r.addEventListener('change', () => {
       const mineur = document.querySelector('input[name=age]:checked').value !== '18 ans et +';
       $('#bloc-parent').classList.toggle('visible', mineur);
-      ['#parent_nom', '#parent_tel'].forEach(id => {
-        $(id).disabled = !mineur;      // champs masqués = non envoyés
-        $(id).required = mineur;
+      $('#bloc-contrat-parent').classList.toggle('visible', mineur);
+      ['#parent_nom', '#parent_tel', '#parent_lien', 'input[name=contrat_parent_approuve]'].forEach(sel => {
+        $(sel).disabled = !mineur;        // champs masqués = non envoyés
+        $(sel).required = mineur;
       });
+      if (mineur && !padParent.estSigne()) requestAnimationFrame(padParent.init);
     });
   });
 
-  /* ---------- Signature manuscrite ---------- */
-  const canvas = $('#signature');
-  const ctx = canvas.getContext('2d');
-  let signe = false, dessine = false, largeurInit = 0;
-
-  function initCanvas(){
-    const r = canvas.getBoundingClientRect();
-    const ratio = window.devicePixelRatio || 1;
-    canvas.width = r.width * ratio;
-    canvas.height = r.height * ratio;
-    largeurInit = r.width;
-    ctx.setTransform(ratio,0,0,ratio,0,0);
-    ctx.fillStyle = '#f1ebdd';
-    ctx.fillRect(0,0,r.width,r.height);
-    ctx.lineWidth = 2.6; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    ctx.strokeStyle = '#111';
-    signe = false;
-  }
-  function pos(e){
-    const r = canvas.getBoundingClientRect();
-    return {x: e.clientX - r.left, y: e.clientY - r.top};
-  }
-  canvas.addEventListener('pointerdown', e => {
-    e.preventDefault();
-    canvas.setPointerCapture(e.pointerId);
-    dessine = true;
-    const p = pos(e);
-    ctx.beginPath(); ctx.moveTo(p.x, p.y);
-    ctx.lineTo(p.x + .1, p.y + .1); ctx.stroke();   // un simple point compte
-    signe = true;
-    $('#sigError').style.display = 'none';
-  });
-  canvas.addEventListener('pointermove', e => {
-    if(!dessine) return;
-    const p = pos(e);
-    ctx.lineTo(p.x, p.y); ctx.stroke();
-  });
-  ['pointerup','pointercancel'].forEach(ev => canvas.addEventListener(ev, () => { dessine = false; }));
-  $('#effacer').addEventListener('click', initCanvas);
-  window.addEventListener('resize', () => {
-    if(!signe && canvas.getBoundingClientRect().width !== largeurInit) initCanvas();
-  });
-  initCanvas();
-
-  function signatureEnImage(){
-    // Version réduite pour garder un envoi léger
-    const out = document.createElement('canvas');
-    out.width = 500; out.height = Math.round(500 * canvas.height / canvas.width);
-    out.getContext('2d').drawImage(canvas, 0, 0, out.width, out.height);
-    return out.toDataURL('image/png');
-  }
-
   /* ---------- Envoi ---------- */
   function afficherErreur(msg){ erreur.textContent = msg; erreur.classList.add('visible'); }
+
+  async function envoyerConfirmation(){
+    if (!EMAILJS.publicKey || !EMAILJS.serviceId || !EMAILJS.templateId) return false;
+    try{
+      const rep = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({
+          service_id: EMAILJS.serviceId,
+          template_id: EMAILJS.templateId,
+          user_id: EMAILJS.publicKey,
+          template_params: {
+            to_email: $('#email').value,
+            nom_prenom: $('#nom_prenom').value
+          }
+        })
+      });
+      return rep.ok;
+    } catch(e){ return false; }
+  }
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -554,18 +627,15 @@
 
     if (!form.checkValidity()){ form.reportValidity(); return; }
 
+    const mineur = $('#bloc-contrat-parent').classList.contains('visible');
     if ($('#telephone').value.length !== 14){ $('#phoneError').style.display = 'block'; ok = false; }
-    if (!$('#parent_tel').disabled && $('#parent_tel').value.length !== 14){ $('#parentPhoneError').style.display = 'block'; ok = false; }
+    if (mineur && $('#parent_tel').value.length !== 14){ $('#parentPhoneError').style.display = 'block'; ok = false; }
     if (!emailRegex.test($('#email').value)){ $('#emailError').style.display = 'block'; ok = false; }
-    if (!signe){ $('#sigError').style.display = 'block'; ok = false; }
+    if (!padBenevole.estSigne()){ $('#sigError').style.display = 'block'; ok = false; }
+    if (mineur && !padParent.estSigne()){ $('#sigParentError').style.display = 'block'; ok = false; }
     if (!$('#captchaCheck').checked){ afficherErreur("⚠️ Tu dois prouver que tu es humain…"); ok = false; }
     if (!ok){
       if (!erreur.classList.contains('visible')) afficherErreur("⚠️ Certains champs sont à corriger.");
-      return;
-    }
-
-    if (FORMSPREE_URL.includes('VOTRE_ID')){
-      afficherErreur("Le formulaire n'est pas encore relié à la boîte mail (voir LISEZ-MOI.md).");
       return;
     }
 
@@ -576,9 +646,15 @@
     try{
       const data = new FormData(form);
       data.append('contrat_signe_le', new Date().toLocaleString('fr-FR', {timeZone:'Europe/Paris'}));
-      data.append('contrat_signature_image', signatureEnImage());
+      data.append('contrat_signature_image', padBenevole.image());
+      if (mineur) data.append('contrat_signature_representant_image', padParent.image());
       const rep = await fetch(FORMSPREE_URL, {method:'POST', body:data, headers:{Accept:'application/json'}});
       if (!rep.ok) throw new Error('HTTP ' + rep.status);
+
+      // La candidature est enregistrée : on tente l'e-mail de confirmation (sans bloquer)
+      const mailEnvoye = await envoyerConfirmation();
+      $('#succes-mail').style.display = mailEnvoye ? 'block' : 'none';
+
       form.style.display = 'none';
       $('#succes').classList.add('visible');
       $('#succes').focus();
