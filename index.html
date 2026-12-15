@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recrutement Acteurs – Maison d'Horreur Halloween | Cirque Abandonné</title>
+<meta name="description" content="Rejoins l'équipe de la Maison d'Horreur Halloween du Cirque Abandonné en tant qu'acteur ou actrice bénévole.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Creepster&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  /* ===== Variables (identiques au site du Cirque Abandonné) ===== */
+  :root{
+    --background: hsl(0,0%,5%);
+    --foreground: hsl(0,10%,85%);
+    --card: hsl(0,0%,8%);
+    --primary: hsl(0,70%,40%);
+    --primary-foreground: hsl(0,0%,95%);
+    --border: hsl(0,0%,15%);
+    --muted: hsl(0,0%,12%);
+    --muted-foreground: hsl(0,0%,55%);
+    --accent-foreground: hsl(40,40%,90%);
+    --blood-glow: hsl(0,80%,30%);
+    --fog: hsl(200,10%,70%);
+    --font-display:'Creepster',cursive;
+    --font-body:'Crimson Text',serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    background:var(--background);
+    color:var(--foreground);
+    font-family:var(--font-body);
+    font-size:1.15rem;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{font-family:var(--font-display);letter-spacing:.05em;font-weight:400}
+
+  /* Brume */
+  .fog-overlay{
+    position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:radial-gradient(ellipse at center,hsla(200,10%,70%,.08) 0%,transparent 70%);
+    animation:fogDrift 8s ease-in-out infinite;
+  }
+  @keyframes fogDrift{
+    0%{transform:translateX(-10%);opacity:.3}
+    50%{transform:translateX(10%) translateY(-5px);opacity:.5}
+    100%{transform:translateX(-10%);opacity:.3}
+  }
+  @keyframes flicker{
+    0%,100%{opacity:1}5%{opacity:.8}10%{opacity:1}15%{opacity:.6}20%{opacity:1}
+    50%{opacity:.95}55%{opacity:.7}60%{opacity:1}
+  }
+  @keyframes drip{
+    0%{height:0;opacity:0;top:0}
+    10%{opacity:1}
+    50%{height:80px;opacity:.8;top:0}
+    100%{height:80px;opacity:0;top:100px}
+  }
+  @keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+
+  /* Barre du haut */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    background:hsla(0,0%,5%,.9);
+    backdrop-filter:blur(12px);
+    border-bottom:2px solid var(--primary);
+    box-shadow:0 2px 15px hsla(0,80%,30%,.4);
+  }
+  .nav-container{
+    max-width:1200px;margin:0 auto;padding:.6rem 1.5rem;
+    display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  }
+  .nav-brand{display:flex;align-items:center;gap:.7rem;text-decoration:none}
+  .nav-brand img{height:42px;width:42px;object-fit:contain;border-radius:50%}
+  .nav-logo{
+    font-family:var(--font-display);font-size:1.5rem;color:var(--primary);
+    letter-spacing:.1em;animation:flicker 4s infinite;white-space:nowrap;
+  }
+  .nav-back{
+    font-family:var(--font-display);font-size:1rem;letter-spacing:.08em;
+    color:var(--primary-foreground);text-decoration:none;
+    border:1px solid var(--primary);border-radius:4px;padding:.4rem 1rem;
+    transition:background .3s,box-shadow .3s;white-space:nowrap;
+  }
+  .nav-back:hover{background:var(--primary);box-shadow:0 0 20px hsla(0,80%,30%,.7)}
+  @media(max-width:520px){ .nav-logo{display:none} }
+
+  .blood-drip{
+    position:absolute;width:2px;height:0;top:0;opacity:0;pointer-events:none;
+    background:linear-gradient(to bottom,hsl(0,80%,40%) 0%,hsl(0,70%,30%) 50%,transparent 100%);
+    animation:drip 3s ease-in infinite;
+  }
+  .blood-drip:nth-child(1){left:10%}
+  .blood-drip:nth-child(2){left:25%;animation-delay:.5s}
+  .blood-drip:nth-child(3){left:40%;animation-delay:1s}
+  .blood-drip:nth-child(4){left:60%;animation-delay:1.5s}
+  .blood-drip:nth-child(5){left:75%;animation-delay:2s}
+  .blood-drip:nth-child(6){left:90%;animation-delay:2.5s}
+
+  /* Hero */
+  .hero{
+    position:relative;display:flex;align-items:center;justify-content:center;
+    min-height:62vh;padding:6.5rem 1.5rem 3rem;overflow:hidden;
+  }
+  .hero > img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .hero-overlay{
+    position:absolute;inset:0;
+    background:linear-gradient(to bottom,hsla(0,0%,5%,.35) 0%,hsla(0,0%,5%,.65) 50%,var(--background) 100%);
+  }
+  .hero-content{position:relative;z-index:10;text-align:center;animation:fadeInUp .8s ease-out forwards}
+  .hero-logo{display:block;margin:0 auto 1rem;height:clamp(100px,14vw,170px);width:auto;max-width:170px;object-fit:contain}
+  .hero h1{
+    font-size:clamp(2.2rem,8vw,5rem);color:var(--primary);
+    animation:flicker 4s infinite;margin-bottom:.6rem;
+    text-shadow:0 0 30px var(--blood-glow);line-height:1.05;
+  }
+  .hero p{
+    font-size:clamp(1.2rem,3vw,1.5rem);font-style:italic;
+    color:hsla(0,10%,85%,.85);max-width:40rem;margin:0 auto;
+  }
+
+  main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 1.2rem 5rem}
+
+  /* Cartes */
+  .carte{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-top:3px solid var(--primary);
+    border-radius:8px;
+    padding:1.8rem clamp(1.1rem,4vw,2.2rem);
+    margin-bottom:1.6rem;
+    box-shadow:0 0 30px hsla(0,80%,30%,.18);
+  }
+  .carte h2{
+    font-size:1.9rem;color:var(--primary);margin-bottom:1rem;
+    text-shadow:0 0 14px hsla(0,80%,30%,.6);
+  }
+  .carte p{margin-bottom:.8rem}
+  .carte p:last-child{margin-bottom:0}
+
+  .infos{list-style:none}
+  .infos li{padding:.45rem 0;border-bottom:1px dashed var(--border)}
+  .infos li:last-child{border-bottom:0}
+  .infos strong{color:var(--accent-foreground)}
+  .merci-note{font-style:italic;color:var(--muted-foreground);margin-top:1rem}
+
+  /* Champs (même esprit que le formulaire de contact du site) */
+  label.titre{display:block;margin:1.2rem 0 .35rem;color:var(--accent-foreground)}
+  label.titre:first-of-type{margin-top:0}
+  .req{color:var(--primary)}
+  input[type=text],input[type=email],input[type=tel],textarea{
+    width:100%;padding:12px;background:#000;border:1px solid red;color:#fff;
+    border-radius:5px;font:inherit;font-size:1rem;
+  }
+  input::placeholder,textarea::placeholder{color:#777}
+  input:focus,textarea:focus{outline:2px solid var(--primary);outline-offset:1px}
+  textarea{min-height:90px;resize:vertical}
+  .field-error{color:red;font-size:.9rem;margin-top:5px;display:none}
+
+  .choix{display:flex;flex-direction:column;gap:.3rem}
+  .option{
+    display:flex;align-items:center;gap:.8rem;cursor:pointer;
+    padding:.6rem .8rem;border-radius:5px;border:1px solid transparent;
+    transition:background .2s,border-color .2s;
+  }
+  .option:hover{background:var(--muted)}
+  .option:has(input:checked){border-color:var(--primary);background:hsla(0,70%,40%,.12)}
+  .option input{width:22px;height:22px;flex:0 0 auto;accent-color:var(--primary);cursor:pointer}
+
+  .case{display:flex;gap:.8rem;align-items:flex-start;cursor:pointer;margin-top:1rem}
+  .case input{width:24px;height:24px;flex:0 0 auto;margin-top:.2rem;accent-color:var(--primary);cursor:pointer}
+
+  /* Conditions */
+  .condition{
+    padding:.8rem 1rem;margin-bottom:.8rem;border-left:3px solid var(--primary);
+    background:var(--muted);border-radius:0 5px 5px 0;
+  }
+  .condition .solution{color:var(--accent-foreground);font-style:italic;display:block;margin-top:.2rem}
+
+  /* Bloc parent */
+  #bloc-parent{display:none}
+  #bloc-parent.visible{display:block;animation:fadeInUp .5s ease-out}
+  .pdf-note{
+    margin-top:1.2rem;padding:1rem;border:1px dashed var(--primary);
+    border-radius:8px;background:#0a0a0a;
+  }
+
+  /* Contrat */
+  .contrat-texte{
+    max-height:240px;overflow-y:auto;padding:1rem;margin:.8rem 0 1rem;
+    background:#000;border:1px solid var(--border);border-radius:5px;
+    font-size:1rem;color:var(--foreground);
+  }
+  .lien-pdf{
+    display:inline-block;font-family:var(--font-display);letter-spacing:.08em;
+    color:var(--primary);border:2px solid var(--primary);border-radius:4px;
+    padding:.5rem 1.2rem;text-decoration:none;transition:all .4s;
+  }
+  .lien-pdf:hover{background:var(--primary);color:var(--primary-foreground)}
+  .signature-zone{margin-top:1.4rem}
+  #signature{
+    display:block;width:100%;height:170px;border-radius:5px;
+    border:1px solid red;background:#f1ebdd;touch-action:none;cursor:crosshair;
+  }
+  .sig-actions{display:flex;justify-content:space-between;align-items:center;margin-top:.4rem;font-size:.95rem;color:var(--muted-foreground)}
+  .btn-petit{
+    background:transparent;border:1px solid var(--muted-foreground);color:var(--foreground);
+    border-radius:20px;padding:.25rem 1rem;font:inherit;font-size:.95rem;cursor:pointer;
+  }
+  .btn-petit:hover{background:var(--foreground);color:#000}
+
+  /* Anti-bot dans le style du site */
+  .captcha{margin-top:1.4rem;padding:15px;border:1px dashed red;border-radius:10px;background:#0a0a0a}
+  .captcha label{display:flex;align-items:center;gap:.8rem;cursor:pointer}
+  .captcha input{width:22px;height:22px;accent-color:var(--primary)}
+
+  .erreur{
+    display:none;margin-top:1rem;padding:.8rem 1rem;color:#ff6b6b;
+    border:1px solid red;border-radius:5px;background:hsla(0,80%,30%,.15);
+  }
+  .erreur.visible{display:block}
+
+  .btn-envoyer{
+    display:block;margin:1.8rem auto 0;padding:.8rem 2.4rem;
+    background:transparent;border:2px solid var(--primary);color:var(--primary);
+    font-family:var(--font-display);font-size:1.4rem;letter-spacing:.1em;
+    cursor:pointer;transition:all .5s;border-radius:4px;
+  }
+  .btn-envoyer:hover{background:var(--primary);color:var(--primary-foreground);box-shadow:0 0 25px hsla(0,80%,30%,.7)}
+  .btn-envoyer[disabled]{opacity:.5;cursor:wait}
+
+  .succes{display:none;text-align:center}
+  .succes.visible{display:block}
+  .succes h2{font-size:2.4rem}
+  .succes p{font-size:1.25rem}
+
+  .honey{position:absolute;left:-9999px;height:0;width:0;overflow:hidden}
+
+  footer{position:relative;z-index:1;text-align:center;padding:2rem 1rem 3rem;color:var(--muted-foreground);font-size:.95rem;border-top:1px solid var(--border)}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+    .fog-overlay,.blood-drip{display:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="fog-overlay" aria-hidden="true"></div>
+
+<nav>
+  <div class="blood-drip"></div><div class="blood-drip"></div><div class="blood-drip"></div>
+  <div class="blood-drip"></div><div class="blood-drip"></div><div class="blood-drip"></div>
+  <div class="nav-container">
+    <a class="nav-brand" href="https://cirqueabandonne.github.io/cirque-abandonne/">
+      <img src="assets/logo.png" alt="Logo du Cirque Abandonné">
+      <span class="nav-logo">Cirque Abandonné</span>
+    </a>
+    <a class="nav-back" href="https://cirqueabandonne.github.io/cirque-abandonne/">← Retour au site</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <img class="bg" src="assets/hero-circus.jpg" alt="">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <img class="hero-logo" src="assets/logo.png" alt="">
+    <h1>Recrutement Acteurs</h1>
+    <p>Maison d'Horreur Halloween<br>« Rejoins la troupe... si tu l'oses. »</p>
+  </div>
+</header>
+
+<main>
+
+  <!-- Présentation -->
+  <section class="carte">
+    <h2>🎃 Rejoins la maison d'horreur</h2>
+    <p>Tu veux faire peur et vivre une expérience unique pour Halloween ? Rejoins l'équipe de notre Maison d'Horreur en tant qu'acteur ou actrice bénévole !</p>
+    <ul class="infos">
+      <li>📅 <strong>31 octobre 2027</strong></li>
+      <li>👥 <strong>20 participants</strong> recherchés</li>
+      <li>🧑‍🎤 <strong>Rôle :</strong> incarner un clown effrayant, interagir avec le public</li>
+      <li>👕 <strong>Tenue :</strong> full noir obligatoire (haut + bas). Costume de clown autorisé si tu en as.</li>
+      <li>🗓️ <strong>Présence obligatoire</strong> aux réunions d'organisation (dates communiquées plus tard par mail)</li>
+      <li>🧒 <strong>Âge minimum :</strong> 14 ans</li>
+      <li>📸 Accord à l'image requis</li>
+      <li>🧾 Autorisation parentale obligatoire pour les mineurs</li>
+      <li>⚠️ Certaines conditions spécifiques sont à prévoir, mais des solutions sont mises en place pour ton confort (voir plus bas).</li>
+    </ul>
+    <p class="merci-note">Merci de remplir ce formulaire avec soin. Les personnes sélectionnées seront contactées individuellement par mail.</p>
+  </section>
+
+  <form id="formulaire" novalidate>
+    <div class="honey" aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+    <input type="hidden" name="_subject" value="Candidature acteur – Maison d'Horreur Halloween">
+
+    <!-- Infos perso -->
+    <section class="carte">
+      <h2>🤡 Qui es-tu ?</h2>
+
+      <label class="titre" for="nom_prenom">Nom et prénom <span class="req">*</span></label>
+      <input type="text" id="nom_prenom" name="nom_prenom" required autocomplete="name" placeholder="Prénom NOM">
+
+      <label class="titre" id="lbl-age">Âge <span class="req">*</span></label>
+      <div class="choix" role="radiogroup" aria-labelledby="lbl-age">
+        <label class="option"><input type="radio" name="age" value="14 ans" required> 14 ans</label>
+        <label class="option"><input type="radio" name="age" value="15 ans"> 15 ans</label>
+        <label class="option"><input type="radio" name="age" value="16 ans"> 16 ans</label>
+        <label class="option"><input type="radio" name="age" value="17 ans"> 17 ans</label>
+        <label class="option"><input type="radio" name="age" value="18 ans et +"> 18 ans et +</label>
+      </div>
+
+      <label class="titre" for="telephone">Numéro de téléphone <span class="req">*</span></label>
+      <input type="tel" id="telephone" name="telephone" required placeholder="06.06.06.06.06" maxlength="14" autocomplete="tel">
+      <div class="field-error" id="phoneError">Numéro invalide (format attendu : 06.06.06.06.06)</div>
+
+      <label class="titre" for="email">Adresse e-mail <span class="req">*</span></label>
+      <input type="email" id="email" name="email" required placeholder="exemple@email.com" autocomplete="email">
+      <div class="field-error" id="emailError">Adresse e-mail invalide.</div>
+
+      <label class="titre" id="lbl-maquillage">As-tu un problème avec le maquillage ? <span class="req">*</span></label>
+      <div class="choix" role="radiogroup" aria-labelledby="lbl-maquillage">
+        <label class="option"><input type="radio" name="probleme_maquillage" value="Non" required> Non</label>
+        <label class="option"><input type="radio" name="probleme_maquillage" value="Oui"> Oui</label>
+      </div>
+      <div id="bloc-maquillage" style="display:none">
+        <label class="titre" for="maquillage_precision">Peux-tu nous préciser ? (allergie, peau sensible…)</label>
+        <textarea id="maquillage_precision" name="maquillage_precision" disabled></textarea>
+      </div>
+
+      <label class="titre" id="lbl-costume">As-tu un costume de clown ou comptes-tu venir habillé en noir ? <span class="req">*</span></label>
+      <div class="choix" role="radiogroup" aria-labelledby="lbl-costume">
+        <label class="option"><input type="radio" name="tenue" value="J'ai un costume de clown" required> J'ai un costume de clown</label>
+        <label class="option"><input type="radio" name="tenue" value="Je viendrai habillé en noir"> Je viendrai habillé en noir (haut + bas)</label>
+      </div>
+    </section>
+
+    <!-- Autorisation parentale (mineurs uniquement) -->
+    <section class="carte" id="bloc-parent">
+      <h2>🧾 Autorisation parentale</h2>
+      <p>Section réservée aux candidats mineurs.</p>
+
+      <label class="titre" for="parent_nom">Nom du parent ou tuteur <span class="req">*</span></label>
+      <input type="text" id="parent_nom" name="parent_nom" autocomplete="off" disabled>
+
+      <label class="titre" for="parent_tel">Téléphone du parent ou tuteur <span class="req">*</span></label>
+      <input type="tel" id="parent_tel" name="parent_telephone" placeholder="06.06.06.06.06" maxlength="14" autocomplete="off" disabled>
+      <div class="field-error" id="parentPhoneError">Numéro invalide (format attendu : 06.06.06.06.06)</div>
+
+      <div class="pdf-note">
+        <p>📄 Vous recevrez prochainement par mail une autorisation parentale au format PDF.</p>
+        <p>⏳ À compter du jour d'envoi de ce document, vous disposerez de <strong>20 jours</strong> pour nous le retourner complété.</p>
+        <p>✍️ L'autorisation devra être remplie et signée par votre responsable légal.</p>
+      </div>
+    </section>
+
+    <!-- Conditions particulières -->
+    <section class="carte">
+      <h2>⚠️ Conditions particulières et solutions</h2>
+      <p>Pendant ta participation, certaines conditions désagréables peuvent être rencontrées :</p>
+      <div class="condition">🔊 <strong>Musique forte</strong> (10 min par session)
+        <span class="solution">→ Solution : des bouchons d'oreilles seront fournis.</span></div>
+      <div class="condition">🌫️ <strong>Présence de fumée</strong>
+        <span class="solution">→ Solution : pause de 5 min max. toutes les 30-35 min (si possible en fonction de l'affluence tout le long de la soirée).</span></div>
+      <div class="condition">😬 <strong>Comportement imprévisible du public</strong>
+        <span class="solution">→ Solution : des consignes seront données en réunion pour apprendre à réagir correctement.</span></div>
+      <p>Merci de lire ces conditions avec attention.</p>
+      <label class="case">
+        <input type="checkbox" name="accord_conditions" value="oui" required>
+        <span>J'ai lu et j'accepte ces conditions particulières. <span class="req">*</span></span>
+      </label>
+    </section>
+
+    <!-- Droit à l'image -->
+    <section class="carte">
+      <h2>📸 Accord à l'image</h2>
+      <label class="case" style="margin-top:0">
+        <input type="checkbox" name="accord_image" value="oui" required>
+        <span>J'autorise les organisateurs de la Maison d'Horreur Halloween à utiliser mon image (photos/vidéos) dans un cadre non commercial (promotion, souvenirs). <span class="req">*</span></span>
+      </label>
+    </section>
+
+    <!-- Confidentialité -->
+    <section class="carte">
+      <h2>🔐 Engagement de confidentialité</h2>
+      <p>En tant que participant·e, tu t'engages à ne pas divulguer à qui que ce soit les informations liées au projet :</p>
+      <p>– Scénarios, effets utilisés, disposition de la maison, déroulé de l'expérience, ou tout autre élément confidentiel.</p>
+      <p>Cela permet de garantir l'effet de surprise pour le public et la qualité de l'expérience.</p>
+      <p>❗ En cas de divulgation, tu pourras être retiré·e du projet immédiatement, sans possibilité de réintégration.</p>
+      <label class="case">
+        <input type="checkbox" name="accord_confidentialite" value="oui" required>
+        <span>Je m'engage à respecter la confidentialité du projet. <span class="req">*</span></span>
+      </label>
+    </section>
+
+    <!-- Contrat -->
+    <section class="carte">
+      <h2>✍️ Contrat à signer</h2>
+      <p>Voici le contrat pour le recrutement acteur. Merci de le lire attentivement puis de le signer directement ici, sans impression.</p>
+
+      <a class="lien-pdf" href="contrat-acteur.pdf" target="_blank" rel="noopener">📄 Ouvrir le contrat (PDF)</a>
+
+      <!-- TEXTE DU CONTRAT : à remplacer par le texte exact du PDF -->
+      <div class="contrat-texte" tabindex="0" aria-label="Texte du contrat">
+        <p>[À REMPLACER PAR LE TEXTE DU CONTRAT]</p>
+      </div>
+
+      <label class="case" style="margin-top:0">
+        <input type="checkbox" name="contrat_lu_approuve" value="oui" required>
+        <span>J'ai lu le contrat et je l'approuve. <span class="req">*</span></span>
+      </label>
+
+      <div class="signature-zone">
+        <label class="titre" style="margin-top:0">Signe ici avec ton doigt ou ta souris <span class="req">*</span></label>
+        <canvas id="signature" aria-label="Zone de signature"></canvas>
+        <div class="sig-actions">
+          <span>Signature de la personne candidate</span>
+          <button type="button" class="btn-petit" id="effacer">Effacer</button>
+        </div>
+        <div class="field-error" id="sigError">Merci de signer dans le cadre.</div>
+      </div>
+    </section>
+
+    <div class="captcha">
+      <label><input type="checkbox" id="captchaCheck"> ☠️ Je jure ne pas être un clown caché ... 🤡</label>
+    </div>
+
+    <div class="erreur" id="erreur" role="alert"></div>
+    <button type="submit" class="btn-envoyer" id="envoyer">Envoyer ma candidature</button>
+  </form>
+
+  <section class="carte succes" id="succes" role="status" tabindex="-1">
+    <h2>🩸 Candidature envoyée…</h2>
+    <p>Merci ! Si tu es sélectionné·e, nous te contacterons individuellement par mail.</p>
+    <p>À très vite sous le chapiteau… 🎪</p>
+  </section>
+</main>
+
+<footer>© Cirque Abandonné – Maison d'Horreur Halloween</footer>
+
+<script>
+  /* ============================================================
+     RÉGLAGE : adresse Formspree de CE formulaire
+     (créez un nouveau formulaire Formspree dédié au recrutement,
+     voir LISEZ-MOI.md)
+     ============================================================ */
+  const FORMSPREE_URL = "https://formspree.io/f/VOTRE_ID";
+  /* ============================================================ */
+
+  const $ = (s) => document.querySelector(s);
+  const form = $('#formulaire');
+  const erreur = $('#erreur');
+  const bouton = $('#envoyer');
+
+  /* ---------- Téléphones : format 06.06.06.06.06 ---------- */
+  function brancherTelephone(input, errEl){
+    input.addEventListener('input', () => {
+      const digits = input.value.replace(/\D/g,'').slice(0,10);
+      input.value = digits.match(/.{1,2}/g)?.join('.') || '';
+      errEl.style.display = (input.value.length === 14 || input.value === '') ? 'none' : 'block';
+    });
+  }
+  brancherTelephone($('#telephone'), $('#phoneError'));
+  brancherTelephone($('#parent_tel'), $('#parentPhoneError'));
+
+  /* ---------- Email ---------- */
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
+  $('#email').addEventListener('blur', () => {
+    $('#emailError').style.display = emailRegex.test($('#email').value) ? 'none' : 'block';
+  });
+
+  /* ---------- Maquillage : précision si "Oui" ---------- */
+  document.querySelectorAll('input[name=probleme_maquillage]').forEach(r => {
+    r.addEventListener('change', () => {
+      const oui = document.querySelector('input[name=probleme_maquillage]:checked').value === 'Oui';
+      $('#bloc-maquillage').style.display = oui ? 'block' : 'none';
+      $('#maquillage_precision').disabled = !oui;
+    });
+  });
+
+  /* ---------- Mineur : afficher l'autorisation parentale ---------- */
+  document.querySelectorAll('input[name=age]').forEach(r => {
+    r.addEventListener('change', () => {
+      const mineur = document.querySelector('input[name=age]:checked').value !== '18 ans et +';
+      $('#bloc-parent').classList.toggle('visible', mineur);
+      ['#parent_nom', '#parent_tel'].forEach(id => {
+        $(id).disabled = !mineur;      // champs masqués = non envoyés
+        $(id).required = mineur;
+      });
+    });
+  });
+
+  /* ---------- Signature manuscrite ---------- */
+  const canvas = $('#signature');
+  const ctx = canvas.getContext('2d');
+  let signe = false, dessine = false, largeurInit = 0;
+
+  function initCanvas(){
+    const r = canvas.getBoundingClientRect();
+    const ratio = window.devicePixelRatio || 1;
+    canvas.width = r.width * ratio;
+    canvas.height = r.height * ratio;
+    largeurInit = r.width;
+    ctx.setTransform(ratio,0,0,ratio,0,0);
+    ctx.fillStyle = '#f1ebdd';
+    ctx.fillRect(0,0,r.width,r.height);
+    ctx.lineWidth = 2.6; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.strokeStyle = '#111';
+    signe = false;
+  }
+  function pos(e){
+    const r = canvas.getBoundingClientRect();
+    return {x: e.clientX - r.left, y: e.clientY - r.top};
+  }
+  canvas.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    canvas.setPointerCapture(e.pointerId);
+    dessine = true;
+    const p = pos(e);
+    ctx.beginPath(); ctx.moveTo(p.x, p.y);
+    ctx.lineTo(p.x + .1, p.y + .1); ctx.stroke();   // un simple point compte
+    signe = true;
+    $('#sigError').style.display = 'none';
+  });
+  canvas.addEventListener('pointermove', e => {
+    if(!dessine) return;
+    const p = pos(e);
+    ctx.lineTo(p.x, p.y); ctx.stroke();
+  });
+  ['pointerup','pointercancel'].forEach(ev => canvas.addEventListener(ev, () => { dessine = false; }));
+  $('#effacer').addEventListener('click', initCanvas);
+  window.addEventListener('resize', () => {
+    if(!signe && canvas.getBoundingClientRect().width !== largeurInit) initCanvas();
+  });
+  initCanvas();
+
+  function signatureEnImage(){
+    // Version réduite pour garder un envoi léger
+    const out = document.createElement('canvas');
+    out.width = 500; out.height = Math.round(500 * canvas.height / canvas.width);
+    out.getContext('2d').drawImage(canvas, 0, 0, out.width, out.height);
+    return out.toDataURL('image/png');
+  }
+
+  /* ---------- Envoi ---------- */
+  function afficherErreur(msg){ erreur.textContent = msg; erreur.classList.add('visible'); }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    erreur.classList.remove('visible');
+    let ok = true;
+
+    if (!form.checkValidity()){ form.reportValidity(); return; }
+
+    if ($('#telephone').value.length !== 14){ $('#phoneError').style.display = 'block'; ok = false; }
+    if (!$('#parent_tel').disabled && $('#parent_tel').value.length !== 14){ $('#parentPhoneError').style.display = 'block'; ok = false; }
+    if (!emailRegex.test($('#email').value)){ $('#emailError').style.display = 'block'; ok = false; }
+    if (!signe){ $('#sigError').style.display = 'block'; ok = false; }
+    if (!$('#captchaCheck').checked){ afficherErreur("⚠️ Tu dois prouver que tu es humain…"); ok = false; }
+    if (!ok){
+      if (!erreur.classList.contains('visible')) afficherErreur("⚠️ Certains champs sont à corriger.");
+      return;
+    }
+
+    if (FORMSPREE_URL.includes('VOTRE_ID')){
+      afficherErreur("Le formulaire n'est pas encore relié à la boîte mail (voir LISEZ-MOI.md).");
+      return;
+    }
+
+    bouton.disabled = true;
+    const texteInitial = bouton.textContent;
+    bouton.textContent = "Envoi en cours…";
+
+    try{
+      const data = new FormData(form);
+      data.append('contrat_signe_le', new Date().toLocaleString('fr-FR', {timeZone:'Europe/Paris'}));
+      data.append('contrat_signature_image', signatureEnImage());
+      const rep = await fetch(FORMSPREE_URL, {method:'POST', body:data, headers:{Accept:'application/json'}});
+      if (!rep.ok) throw new Error('HTTP ' + rep.status);
+      form.style.display = 'none';
+      $('#succes').classList.add('visible');
+      $('#succes').focus();
+      window.scrollTo({top:0, behavior:'smooth'});
+    } catch(err){
+      afficherErreur("Une erreur obscure est survenue… Réessaie dans un instant.");
+      bouton.disabled = false;
+      bouton.textContent = texteInitial;
+    }
+  });
+</script>
+</body>
+</html>
